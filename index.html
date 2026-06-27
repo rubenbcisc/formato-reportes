@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a4b7a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Reporte de Evaluación - ITCM</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%231a4b7a'/%3E%3Ctext x='96' y='136' font-size='120' text-anchor='middle' fill='white' font-family='sans-serif'%3EIT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Reporte de Evaluación</h1>
+      <p class="subtitle">Instituto Tecnológico de Cd. Madero &mdash; Subdirección Académica</p>
+    </header>
+
+    <section class="section" id="headerSection">
+      <div class="section-title">Datos del Reporte</div>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="professor">Profesor(a)</label>
+          <input type="text" id="professor" placeholder="Nombre completo" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="reportType">Tipo de Reporte</label>
+          <select id="reportType">
+            <option value="parcial">Parcial</option>
+            <option value="final">Final</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="semester">Semestre</label>
+          <input type="text" id="semester" placeholder="Ej: ENE-JUN 2026">
+        </div>
+        <div class="form-group">
+          <label for="periodStart">Período (desde)</label>
+          <input type="date" id="periodStart">
+        </div>
+        <div class="form-group">
+          <label for="periodEnd">Período (hasta)</label>
+          <input type="date" id="periodEnd">
+        </div>
+        <div class="form-group">
+          <label for="career">Carrera</label>
+          <input type="text" id="career" placeholder="Ej: SISTEMAS">
+        </div>
+        <div class="form-group">
+          <label for="groupKey">Clave del Grupo</label>
+          <input type="text" id="groupKey" placeholder="Ej: 6504D">
+        </div>
+        <div class="form-group full-width">
+          <label for="subject">Asignatura</label>
+          <input type="text" id="subject" placeholder="Ej: TALLER DE BASES DE DATOS">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="unitsSection">
+      <div class="section-header">
+        <div class="section-title" style="margin-bottom:0">Unidades / Grupos</div>
+        <button class="btn btn-primary btn-sm" id="addUnitBtn">+ Agregar</button>
+      </div>
+      <div id="unitsContainer">
+        <div class="empty-state" id="emptyState">
+          <p>No hay unidades registradas.</p>
+          <button class="btn btn-outline btn-sm" id="addFirstUnitBtn">+ Agregar primera unidad</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="totalsSection" style="display:none">
+      <div class="section-title">Totales</div>
+      <div class="totals-grid" id="totalsGrid">
+        <div class="totals-item"><div class="totals-label">A (Total)</div><div class="totals-value" id="totalA">0</div></div>
+        <div class="totals-item"><div class="totals-label">Acreditados</div><div class="totals-value" id="totalAccredited">0</div></div>
+        <div class="totals-item"><div class="totals-label">% Acred.</div><div class="totals-value" id="totalC">0%</div></div>
+        <div class="totals-item"><div class="totals-label">No Acred.</div><div class="totals-value" id="totalD">0</div></div>
+        <div class="totals-item"><div class="totals-label">% No Acred.</div><div class="totals-value" id="totalE">0%</div></div>
+        <div class="totals-item"><div class="totals-label">Desertores</div><div class="totals-value" id="totalF">0</div></div>
+        <div class="totals-item"><div class="totals-label">% Desert.</div><div class="totals-value" id="totalG">0%</div></div>
+        <div class="totals-item"><div class="totals-label">Promedio H</div><div class="totals-value" id="totalH">0</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="actionsSection">
+      <div class="actions">
+        <button class="btn btn-success" id="saveBtn">Guardar</button>
+        <button class="btn btn-primary" id="exportPdfBtn">Exportar PDF</button>
+        <button class="btn btn-danger" id="clearBtn">Nuevo</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js').catch(function() {});
+    }
+  </script>
+</body>
+</html>
